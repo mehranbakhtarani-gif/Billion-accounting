@@ -4,10 +4,6 @@ import { useAccounting } from '../context/AccountingContext';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
-const money = (value: number, unit: string) =>
-  new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 }).format(Number.isFinite(value) ? value : 0) +
-  (unit === 'IRT' ? ' تومان' : ' ریال');
-
 export const AccountingAssistant: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
   const {
     profile, accounts, vouchers, invoices, cheques, products,
