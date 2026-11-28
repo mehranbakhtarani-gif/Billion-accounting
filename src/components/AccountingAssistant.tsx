@@ -90,7 +90,7 @@ export const AccountingAssistant: React.FC<{ open: boolean; onClose: () => void 
           <button onClick={onClose} aria-label="بستن دستیار" className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500"><X className="w-4 h-4" /></button>
         </header>
         <div className="px-4 py-2 bg-amber-50 dark:bg-amber-950/30 text-[11px] text-amber-800 dark:text-amber-200 border-b border-amber-100 dark:border-amber-900">
-          دستیار فقط داده‌های خلاصه‌شده را برای تحلیل می‌خواند؛ هیچ دسترسی ثبت، ویرایش یا حذف ندارد.
+          برای پاسخ‌گویی، خلاصه اطلاعات مالی همین شرکت به سرویس Gemini ارسال می‌شود. دستیار فقط مشاوره می‌دهد و هیچ دسترسی ثبت، ویرایش یا حذف ندارد.
         </div>
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {messages.map((message, index) => (
