@@ -40,7 +40,7 @@ export const AccountingAssistant: React.FC<{ open: boolean; onClose: () => void 
         accounts: accounts.length, vouchers: vouchers.length, invoices: invoices.length,
         cheques: cheques.length, products: products.length,
         draftVouchers: vouchers.filter((v) => v.status === 'draft').length,
-        lowStockProducts: products.filter((p) => Number(p.stock) <= Number(p.minStock ?? 0)).length,
+        lowStockProducts: products.filter((p) => Number(p.stock) <= 0).length,
       },
       invoiceStatuses: invoiceSummary,
       trialBalance: accountRows,
@@ -82,7 +82,7 @@ export const AccountingAssistant: React.FC<{ open: boolean; onClose: () => void 
 
   return (
     <div className="fixed inset-0 z-[70] bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" dir="rtl">
-      <section className="w-full sm:max-w-2xl h-[92dvh] sm:h-[ min(760px, 88dvh)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden">
+      <section className="w-full sm:max-w-2xl h-[92dvh] sm:h-[88dvh] sm:max-h-[760px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden">
         <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center"><Bot className="w-5 h-5" /></div>
