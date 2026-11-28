@@ -40,7 +40,7 @@ export const AccountingAssistant: React.FC<{ open: boolean; onClose: () => void 
         accounts: accounts.length, vouchers: vouchers.length, invoices: invoices.length,
         cheques: cheques.length, products: products.length,
         draftVouchers: vouchers.filter((v) => v.status === 'draft').length,
-        lowStockProducts: products.filter((p) => Number(p.stock) <= 0).length,
+        lowStockProducts: products.filter((p) => Number(p.stock) <= Number(p.reorderPoint ?? 0)).length,
       },
       invoiceStatuses: invoiceSummary,
       trialBalance: accountRows,
