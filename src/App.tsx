@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
+  Bot,
   Bell,
   BookOpen,
   Briefcase,
@@ -42,6 +43,7 @@ import { SettingsView } from './components/SettingsView';
 import { CurrenciesView } from './components/CurrenciesView';
 import { ImportAndSubcontractView } from './components/ImportAndSubcontractView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { AccountingAssistant } from './components/AccountingAssistant';
 import {
   CommandPaletteModal,
   QuickCalculatorModal,
@@ -320,6 +322,7 @@ export default function App() {
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showCalculator, setShowCalculator] = useState(false);
   const [showChequePopover, setShowChequePopover] = useState(false);
+  const [showAccountingAssistant, setShowAccountingAssistant] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
   const [cloudHealth, setCloudHealth] = useState<'checking' | 'online' | 'offline'>('checking');
 
@@ -1056,6 +1059,17 @@ export default function App() {
         open={showCalculator}
         onClose={() => setShowCalculator(false)}
       />
+      <button
+        type="button"
+        onClick={() => setShowAccountingAssistant(true)}
+        title="دستیار هوشمند حسابداری (فقط مشاوره)"
+        aria-label="باز کردن دستیار حسابداری"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white shadow-xl px-4 py-3 text-xs font-bold no-print"
+      >
+        <Bot className="w-5 h-5" />
+        <span>دستیار حسابداری</span>
+      </button>
+      <AccountingAssistant open={showAccountingAssistant} onClose={() => setShowAccountingAssistant(false)} />
       <OfflineIndicator />
     </div>
   );
