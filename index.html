@@ -15,7 +15,21 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#f8fafc" />
+    <script>
+      (() => {
+        const syncThemeColor = () => {
+          const color = document.documentElement.classList.contains('dark') ? '#020617' : '#f8fafc';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && meta.content !== color) meta.content = color;
+        };
+        syncThemeColor();
+        new MutationObserver(syncThemeColor).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['class']
+        });
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
