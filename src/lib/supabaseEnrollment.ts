@@ -73,7 +73,10 @@ export async function bootstrapBillionCompany(input: {
   }, { 'x-billion-bootstrap-token': input.bootstrapToken.trim() });
 }
 
-export async function createBillionInvite(role: 'member' | 'viewer' = 'member') {
+export async function createBillionInvite(deviceId: string, role: 'admin' | 'member' | 'viewer' = 'admin') {
+  if (!deviceId || !/^[A-Za-z0-9-]{8,128}$/.test(deviceId)) {
+    throw new Error('شناسه دستگاه صادرکننده کد معتبر نیست.');
+  }
   await ensurePasswordlessSession();
-  return callEnrollment({ action: 'create_invite', role });
+  return callEnrollment({ action: 'create_invite', device_id: deviceId, role });
 }
