@@ -9,8 +9,13 @@ function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 }
 function randomToken() {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return Array.from(bytes, (v) => v.toString(16).padStart(2, "0")).join("");
+  // Rejection sampling avoids modulo bias while generating a six-digit code.
+  const limit = Math.floor(0x100000000 / 1_000_000) * 1_000_000;
+  const value = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(value);
+  } while (value[0] >= limit);
+  return String(value[0] % 1_000_000).padStart(6, "0");
 }
 async function sha256(value: string) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -59,7 +64,7 @@ Deno.serve(async (req: Request) => {
   }
   if (action === "accept_invite") {
     const inviteToken = String(body.invite_token ?? "");
-    if (inviteToken.length < 32) return json({ error: "Invitation token is required" }, 400);
+    if (!/^\d{6}$/.test(inviteToken)) return json({ error: "Invitation code must contain exactly six digits" }, 400);
     const { data, error } = await admin.rpc("billion_accept_company_invite", {
       p_invite_token: inviteToken, p_user_id: userId, p_device_id: deviceId,
       p_device_label: deviceLabel, p_platform: platform,
