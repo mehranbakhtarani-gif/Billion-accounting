@@ -1,6 +1,9 @@
 -- Six-digit device invitation codes with persistent attempt throttling.
 -- Codes remain one-time and expire after 24 hours; no existing data is removed.
 
+-- Private credential tables remain inaccessible through the Data API and use RLS as defense in depth.
+alter table billion_private.bootstrap_credentials enable row level security;
+
 create table if not exists billion_private.invite_attempt_limits (
   user_id uuid not null,
   device_id text not null,
