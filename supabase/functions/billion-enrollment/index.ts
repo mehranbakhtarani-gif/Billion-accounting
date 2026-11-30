@@ -65,6 +65,14 @@ Deno.serve(async (req: Request) => {
   if (action === "accept_invite") {
     const inviteToken = String(body.invite_token ?? "");
     if (!/^\d{6}$/.test(inviteToken)) return json({ error: "Invitation code must contain exactly six digits" }, 400);
+    const { data: allowed, error: rateLimitError } = await admin.rpc("billion_check_invite_rate_limit", {
+      p_user_id: userId, p_device_id: deviceId,
+    });
+    if (rateLimitError) {
+      console.error("Billion invite rate-limit check failed:", rateLimitError.message);
+      return json({ error: "Could not verify invitation attempt limit" }, 500);
+    }
+    if (allowed !== true) return json({ error: "Too many incorrect code attempts. Try again in 15 minutes." }, 429);
     const { data, error } = await admin.rpc("billion_accept_company_invite", {
       p_invite_token: inviteToken, p_user_id: userId, p_device_id: deviceId,
       p_device_label: deviceLabel, p_platform: platform,
