@@ -265,7 +265,7 @@ export default function App() {
   const inviteAnotherDevice = useCallback(async () => {
     try {
       const token = await createDeviceInvite();
-      window.prompt('کد دعوت یک‌بارمصرف (اعتبار ۲۴ ساعت):', token);
+      window.prompt('کد دعوت ۶ رقمی یک‌بارمصرف (معتبر تا ۲۴ ساعت):', token);
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'ساخت کد دعوت ناموفق بود.');
     }
