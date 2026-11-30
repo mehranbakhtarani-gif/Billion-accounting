@@ -75,7 +75,7 @@ export const SettingsView: React.FC<{ initialIntent?: string; clearIntent?: () =
 
   const connectSupabase = async () => {
     const firstDevice = window.confirm('آیا این اولین دستگاه و مدیر اصلی شرکت است؟\nتأیید: کلید راه‌اندازی اولیه\nلغو: کد دعوت');
-    const token = window.prompt(firstDevice ? 'کلید راه‌اندازی اولیه Supabase:' : 'کد دعوت یک‌بارمصرف:');
+    const token = window.prompt(firstDevice ? 'کلید راه‌اندازی اولیه Supabase:' : 'کد دعوت یک‌بارمصرف ۶ رقمی:');
     if (!token?.trim()) return;
     try {
       if (firstDevice) await bootstrapCloud(token.trim());
@@ -88,7 +88,7 @@ export const SettingsView: React.FC<{ initialIntent?: string; clearIntent?: () =
   const inviteSupabaseDevice = async () => {
     try {
       const token = await createDeviceInvite();
-      window.prompt('کد دعوت یک‌بارمصرف با اعتبار ۲۴ ساعت:', token);
+      window.prompt('کد دعوت ۶ رقمی (یک‌بارمصرف، معتبر تا ۲۴ ساعت):', token);
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'ساخت دعوت‌نامه ناموفق بود.');
     }

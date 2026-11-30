@@ -665,11 +665,11 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     const platform = typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent)
       ? 'android'
       : typeof navigator !== 'undefined' && /iphone|ipad/i.test(navigator.userAgent) ? 'ios' : 'web';
-    const defaultDeviceLabel = platform === 'android' ? 'دستگاه Android' : platform === 'ios' ? 'دستگاه iOS' : 'دستگاه مرورگر';
-    const enteredDeviceLabel = typeof window !== 'undefined'
+    const defaultDeviceLabel = mode === 'bootstrap' ? 'مهران' : platform === 'android' ? 'دستگاه Android' : platform === 'ios' ? 'دستگاه iOS' : 'دستگاه مرورگر';
+    const enteredDeviceLabel = mode === 'bootstrap' ? 'مهران' : typeof window !== 'undefined'
       ? window.prompt('برای شناسایی این دستگاه در فهرست همگام‌سازی، یک نام وارد کنید:', defaultDeviceLabel)
       : defaultDeviceLabel;
-    const deviceLabel = String(enteredDeviceLabel ?? defaultDeviceLabel).trim().slice(0, 80) || defaultDeviceLabel;
+    const deviceLabel = mode === 'bootstrap' ? 'مهران' : String(enteredDeviceLabel ?? defaultDeviceLabel).trim().slice(0, 80) || defaultDeviceLabel;
     if (mode === 'bootstrap') {
       await bootstrapBillionCompany({
         bootstrapToken: token,
@@ -693,11 +693,13 @@ export const AccountingProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const joinCloud = useCallback((token: string) => completeEnrollment('invite', token), [completeEnrollment]);
 
   const createDeviceInvite = useCallback(async () => {
-    const result = await createBillionInvite('member');
+    const deviceId = deviceIdentity?.deviceId;
+    if (!deviceId) throw new Error('شناسه دستگاه مهران آماده نیست.');
+    const result = await createBillionInvite(deviceId, 'admin');
     const token = String(result.invite_token ?? '');
-    if (!token) throw new Error('کد دعوت از Supabase دریافت نشد.');
+    if (!token) throw new Error('کد یک‌بارمصرف از Supabase دریافت نشد.');
     return token;
-  }, []);
+  }, [deviceIdentity]);
 
   const logout = useCallback(async () => {
     await signOutAccount();
