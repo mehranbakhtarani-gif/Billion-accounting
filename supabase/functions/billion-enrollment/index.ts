@@ -47,6 +47,7 @@ Deno.serve(async (req: Request) => {
   }
   if (action === "bootstrap") {
     const bootstrapToken = req.headers.get("x-billion-bootstrap-token") ?? "";
+    if (deviceLabel !== "مهران") return json({ error: "The first enrolled device must be Mehran's device" }, 403);
     if (bootstrapToken.length < 32) return json({ error: "Bootstrap token is required" }, 401);
     const { data, error } = await admin.rpc("billion_bootstrap_company", {
       p_bootstrap_token: bootstrapToken, p_user_id: userId,
@@ -67,10 +68,22 @@ Deno.serve(async (req: Request) => {
     return json({ success: true, company_id: data });
   }
   if (action === "create_invite") {
+    if (!deviceId) return json({ error: "Issuing device identity is required" }, 400);
     const { data: member, error: memberError } = await admin.from("billion_company_members")
       .select("company_id,role").eq("user_id", userId).maybeSingle();
-    if (memberError || !member || !["owner", "admin"].includes(member.role)) {
-      return json({ error: "Only a company owner or admin can create invitations" }, 403);
+    if (memberError || !member || member.role !== "owner") {
+      return json({ error: "Only the company owner device can issue one-time codes" }, 403);
+    }
+    const { data: company, error: companyError } = await admin.from("billion_companies")
+      .select("primary_device_id").eq("id", member.company_id).maybeSingle();
+    if (companyError || !company || company.primary_device_id !== deviceId) {
+      return json({ error: "Only Mehran's primary device can issue one-time codes" }, 403);
+    }
+    const { data: primaryDevice, error: deviceError } = await admin.from("billion_company_devices")
+      .select("device_id").eq("company_id", member.company_id).eq("device_id", deviceId)
+      .eq("user_id", userId).eq("device_label", "مهران").eq("status", "active").maybeSingle();
+    if (deviceError || !primaryDevice) {
+      return json({ error: "Mehran's active enrolled device could not be verified" }, 403);
     }
     const { count, error: countError } = await admin.from("billion_company_devices")
       .select("device_id", { count: "exact", head: true })
@@ -79,7 +92,7 @@ Deno.serve(async (req: Request) => {
     if ((count ?? 0) >= 3) return json({ error: "The three-device limit has already been reached" }, 409);
     const inviteToken = randomToken();
     const tokenHash = await sha256(inviteToken);
-    const role = body.role === "viewer" ? "viewer" : "member";
+    const role = body.role === "viewer" ? "viewer" : body.role === "member" ? "member" : "admin";
     const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
     const { error: insertError } = await admin.from("billion_company_invites").insert({
       company_id: member.company_id, token_hash: tokenHash, role, created_by: userId, expires_at: expiresAt,
