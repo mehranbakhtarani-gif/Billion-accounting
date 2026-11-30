@@ -10,6 +10,7 @@ create table if not exists billion_private.invite_attempt_limits (
   constraint invite_attempt_limits_attempts_check check (attempts >= 0)
 );
 
+alter table billion_private.invite_attempt_limits enable row level security;
 revoke all on billion_private.invite_attempt_limits from public, anon, authenticated;
 
 create or replace function public.billion_check_invite_rate_limit(
