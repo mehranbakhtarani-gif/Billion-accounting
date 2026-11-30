@@ -20,6 +20,12 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-package-lock
+      - name: Verify Firebase removal
+        run: |
+          if grep -RniE 'firebase|firestore' src package.json .env.example; then
+            echo 'Firebase dependency or runtime reference remains in the active app.'
+            exit 1
+          fi
       - name: TypeScript validation
         run: npm run lint
       - name: Accounting control tests
