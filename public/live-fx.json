@@ -1,5 +1,5 @@
 {
-  "fetchedAt": 1796392351000,
+  "fetchedAt": 1796395949000,
   "source": "بازار آزاد تهران (نرخ‌آرا)",
   "sourceUrl": "https://nerkhara.com/",
   "items": [
@@ -7,43 +7,43 @@
       "code": "USD",
       "name": "دلار آمریکا",
       "symbol": "$",
-      "priceIrr": 2981250,
+      "priceIrr": 2979750,
       "highIrr": 2940500,
       "lowIrr": 2940000,
       "changeIrr": 0,
-      "changePercent": -0.08,
+      "changePercent": -0.1,
       "direction": "down",
-      "updatedTime": "13:51"
+      "updatedTime": "14:51"
     },
     {
       "code": "CNY",
       "name": "یوان چین",
       "symbol": "¥",
-      "priceIrr": 446730,
+      "priceIrr": 446500,
       "changeIrr": 0,
-      "changePercent": -0.06,
+      "changePercent": -0.08,
       "direction": "down",
-      "updatedTime": "13:51"
+      "updatedTime": "14:51"
     },
     {
       "code": "AED",
       "name": "درهم امارات",
       "symbol": "د.إ",
-      "priceIrr": 811780,
+      "priceIrr": 811370,
       "changeIrr": 0,
-      "changePercent": -0.08,
+      "changePercent": -0.1,
       "direction": "down",
-      "updatedTime": "13:51"
+      "updatedTime": "14:51"
     },
     {
       "code": "EUR",
       "name": "یورو اروپا",
       "symbol": "€",
-      "priceIrr": 3226110,
+      "priceIrr": 3224490,
       "changeIrr": 0,
-      "changePercent": -0.32,
+      "changePercent": -0.34,
       "direction": "down",
-      "updatedTime": "13:51"
+      "updatedTime": "14:51"
     }
   ]
 }
